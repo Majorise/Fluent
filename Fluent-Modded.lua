@@ -2,8 +2,14 @@
 --!native
 --!nolint GlobalUsedAsLocal
 
--- This Code Write By StyearX, Majorise, Xavier, Jovarias
--- unfinished 
+--[[
+    Write By: StyearX, Majorise, Xavier, Jovarias
+    File Name: Fluent-Modded.lua
+    Description: Mit Licence Roblox Ui Library 
+    Require some executor environment stynax 
+    License: MIT License / No License 
+]]--
+
 local cloneref = (cloneref or clonereference or function(Instance: any)
 	return Instance
 end)
@@ -30,6 +36,13 @@ local IsMobile: boolean = not IsStudio
 local Heartbeat: RBXScriptSignal = RunService.Heartbeat
 local Stepped: RBXScriptSignal = RunService.Stepped
 
+local White, Black, Gray, LightGray, DarkGray = Color3.fromRGB(255, 255, 255), Color3.fromRGB(0, 0, 0), Color3.fromRGB(128, 128, 128), Color3.fromRGB(211, 211, 211), Color3.fromRGB(64, 64, 64)
+local Red, Green, Blue = Color3.fromRGB(255, 0, 0), Color3.fromRGB(0, 255, 0), Color3.fromRGB(0, 0, 255)
+local Yellow, Orange, Purple, Pink = Color3.fromRGB(255, 255, 0), Color3.fromRGB(255, 165, 0), Color3.fromRGB(128, 0, 128), Color3.fromRGB(255, 192, 203)
+local Cyan, Brown, Lime, Navy = Color3.fromRGB(0, 255, 255), Color3.fromRGB(139, 69, 19), Color3.fromRGB(0, 255, 0), Color3.fromRGB(0, 0, 128)
+local Teal, Maroon, Olive, Silver = Color3.fromRGB(0, 128, 128), Color3.fromRGB(128, 0, 0), Color3.fromRGB(128, 128, 0), Color3.fromRGB(192, 192, 192)
+local Gold, Indigo = Color3.fromRGB(255, 215, 0), Color3.fromRGB(75, 0, 130)
+
 local CrimsonBackgrounds = {
 	"rbxassetid://132324914333495",
 	"rbxassetid://74252111742950",
@@ -54,6 +67,9 @@ local Themes = {
 		"Midnight",
 		"Sunset",
 		"Mint",
+		"Citron",
+		"Mocha",
+		"AMOLED",
 	},
 
 	Dark = {
@@ -1231,10 +1247,247 @@ local Themes = {
 			}),
 		},
 	},
+	Citron = {
+		Name = "Citron",
+		Accent = Color3.fromRGB(190, 230, 70),
+		AcrylicMain = Color3.fromRGB(17, 21, 9),
+		AcrylicBorder = Color3.fromRGB(104, 128, 38),
+		AcrylicGradient = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.fromRGB(118, 146, 46)),
+			ColorSequenceKeypoint.new(0.55, Color3.fromRGB(72, 96, 32)),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(40, 54, 22)),
+		}),
+		AcrylicRotation = 62,
+		AcrylicNoise = 0.92,
+		TitleBarLine = Color3.fromRGB(150, 186, 56),
+		TitleBarLineTransparency = 1,
+		Tab = Color3.fromRGB(52, 66, 22),
+		Element = Color3.fromRGB(46, 58, 20),
+		ElementBorder = Color3.fromRGB(104, 128, 38),
+		InElementBorder = Color3.fromRGB(72, 92, 28),
+		ElementTransparency = 0.88,
+		ToggleSlider = Color3.fromRGB(190, 230, 70),
+		ToggleToggled = Color3.fromRGB(0, 0, 0),
+		SliderRail = Color3.fromRGB(104, 128, 38),
+		DropdownFrame = Color3.fromRGB(44, 56, 19),
+		DropdownHolder = Color3.fromRGB(40, 52, 18),
+		DropdownBorder = Color3.fromRGB(104, 128, 38),
+		DropdownOption = Color3.fromRGB(190, 230, 70),
+		Keybind = Color3.fromRGB(46, 58, 20),
+		Input = Color3.fromRGB(38, 48, 16),
+		InputFocused = Color3.fromRGB(20, 26, 8),
+		InputIndicator = Color3.fromRGB(218, 244, 128),
+		Dialog = Color3.fromRGB(42, 54, 19),
+		DialogHolder = Color3.fromRGB(34, 44, 15),
+		DialogHolderLine = Color3.fromRGB(20, 26, 8),
+		DialogButton = Color3.fromRGB(50, 64, 22),
+		DialogButtonBorder = Color3.fromRGB(104, 128, 38),
+		DialogBorder = Color3.fromRGB(104, 128, 38),
+		DialogInput = Color3.fromRGB(56, 72, 25),
+		DialogInputLine = Color3.fromRGB(218, 244, 128),
+		Text = Color3.fromRGB(246, 252, 232),
+		SubText = Color3.fromRGB(186, 202, 150),
+		SearchHighlight = Color3.fromRGB(214, 244, 96),
+		Hover = Color3.fromRGB(190, 230, 70),
+		HoverChange = 0.06,
+		HoverTransparency = 0.94,
+		PressedTransparency = 0.88,
+		TonalBackground = Color3.fromRGB(50, 62, 18),
+		TonalText = Color3.fromRGB(218, 244, 128),
+		ShineEnabled = true,
+		Shine = {
+			Speed = 0.5,
+			RotationSpeed = 24,
+			Intensity = 0.4,
+			Width = 0.22,
+			Breathe = 0.14,
+			Sway = 16,
+			Highlight = Color3.fromRGB(226, 255, 130),
+			Depth = Color3.fromRGB(22, 30, 10),
+			ColorSequence = ColorSequence.new({
+				ColorSequenceKeypoint.new(0, Color3.fromRGB(22, 30, 10)),
+				ColorSequenceKeypoint.new(0.28, Color3.fromRGB(78, 100, 30)),
+				ColorSequenceKeypoint.new(0.5, Color3.fromRGB(136, 172, 52)),
+				ColorSequenceKeypoint.new(0.72, Color3.fromRGB(78, 100, 30)),
+				ColorSequenceKeypoint.new(1, Color3.fromRGB(22, 30, 10)),
+			}),
+		},
+		StrokeShine = true,
+		StrokeDark = Color3.fromRGB(104, 128, 38),
+		ButtonGradient = {
+			Background = ColorSequence.new({
+				ColorSequenceKeypoint.new(0, Color3.fromRGB(176, 214, 72)),
+				ColorSequenceKeypoint.new(1, Color3.fromRGB(30, 40, 14)),
+			}),
+			Stroke = ColorSequence.new({
+				ColorSequenceKeypoint.new(0, Color3.fromRGB(104, 128, 38)),
+				ColorSequenceKeypoint.new(0.5, Color3.fromRGB(226, 255, 130)),
+				ColorSequenceKeypoint.new(1, Color3.fromRGB(104, 128, 38)),
+			}),
+		},
+	},
+	Mocha = {
+		Name = "Mocha",
+		Accent = Color3.fromRGB(205, 156, 120),
+		AcrylicMain = Color3.fromRGB(22, 15, 12),
+		AcrylicBorder = Color3.fromRGB(92, 66, 52),
+		AcrylicGradient = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.fromRGB(62, 44, 36)),
+			ColorSequenceKeypoint.new(0.55, Color3.fromRGB(40, 28, 23)),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(28, 19, 16)),
+		}),
+		AcrylicRotation = 58,
+		AcrylicNoise = 0.92,
+		TitleBarLine = Color3.fromRGB(84, 60, 48),
+		TitleBarLineTransparency = 1,
+		Tab = Color3.fromRGB(74, 54, 44),
+		Element = Color3.fromRGB(68, 48, 40),
+		ElementBorder = Color3.fromRGB(92, 66, 52),
+		InElementBorder = Color3.fromRGB(66, 48, 40),
+		ElementTransparency = 0.88,
+		ToggleSlider = Color3.fromRGB(205, 156, 120),
+		ToggleToggled = Color3.fromRGB(0, 0, 0),
+		SliderRail = Color3.fromRGB(110, 80, 64),
+		DropdownFrame = Color3.fromRGB(60, 43, 35),
+		DropdownHolder = Color3.fromRGB(34, 24, 20),
+		DropdownBorder = Color3.fromRGB(92, 66, 52),
+		DropdownOption = Color3.fromRGB(205, 156, 120),
+		Keybind = Color3.fromRGB(68, 48, 40),
+		Input = Color3.fromRGB(52, 37, 30),
+		InputFocused = Color3.fromRGB(20, 14, 11),
+		InputIndicator = Color3.fromRGB(232, 190, 156),
+		Dialog = Color3.fromRGB(40, 29, 24),
+		DialogHolder = Color3.fromRGB(30, 21, 17),
+		DialogHolderLine = Color3.fromRGB(18, 12, 10),
+		DialogButton = Color3.fromRGB(58, 42, 34),
+		DialogButtonBorder = Color3.fromRGB(92, 66, 52),
+		DialogBorder = Color3.fromRGB(92, 66, 52),
+		DialogInput = Color3.fromRGB(66, 48, 40),
+		DialogInputLine = Color3.fromRGB(232, 190, 156),
+		Text = Color3.fromRGB(250, 240, 232),
+		SubText = Color3.fromRGB(186, 160, 142),
+		SearchHighlight = Color3.fromRGB(240, 190, 140),
+		Hover = Color3.fromRGB(205, 156, 120),
+		HoverChange = 0.06,
+		HoverTransparency = 0.94,
+		PressedTransparency = 0.88,
+		TonalBackground = Color3.fromRGB(64, 46, 38),
+		TonalText = Color3.fromRGB(232, 190, 156),
+		ShineEnabled = true,
+		Shine = {
+			Speed = 0.5,
+			RotationSpeed = 22,
+			Intensity = 0.38,
+			Width = 0.22,
+			Breathe = 0.12,
+			Sway = 14,
+			Highlight = Color3.fromRGB(240, 200, 166),
+			Depth = Color3.fromRGB(24, 16, 13),
+			ColorSequence = ColorSequence.new({
+				ColorSequenceKeypoint.new(0, Color3.fromRGB(24, 16, 13)),
+				ColorSequenceKeypoint.new(0.28, Color3.fromRGB(84, 60, 48)),
+				ColorSequenceKeypoint.new(0.5, Color3.fromRGB(140, 102, 80)),
+				ColorSequenceKeypoint.new(0.72, Color3.fromRGB(84, 60, 48)),
+				ColorSequenceKeypoint.new(1, Color3.fromRGB(24, 16, 13)),
+			}),
+		},
+		StrokeShine = true,
+		StrokeDark = Color3.fromRGB(92, 66, 52),
+		ButtonGradient = {
+			Background = ColorSequence.new({
+				ColorSequenceKeypoint.new(0, Color3.fromRGB(196, 148, 112)),
+				ColorSequenceKeypoint.new(1, Color3.fromRGB(36, 25, 20)),
+			}),
+			Stroke = ColorSequence.new({
+				ColorSequenceKeypoint.new(0, Color3.fromRGB(92, 66, 52)),
+				ColorSequenceKeypoint.new(0.5, Color3.fromRGB(240, 200, 166)),
+				ColorSequenceKeypoint.new(1, Color3.fromRGB(92, 66, 52)),
+			}),
+		},
+	},
+	AMOLED = {
+		Name = "AMOLED",
+		Accent = Color3.fromRGB(240, 240, 240),
+		AcrylicMain = Color3.fromRGB(0, 0, 0),
+		AcrylicBorder = Color3.fromRGB(30, 30, 30),
+		AcrylicGradient = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.fromRGB(3, 3, 3)),
+			ColorSequenceKeypoint.new(0.55, Color3.fromRGB(1, 1, 1)),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(0, 0, 0)),
+		}),
+		AcrylicRotation = 55,
+		AcrylicNoise = 0.985,
+		TitleBarLine = Color3.fromRGB(28, 28, 28),
+		TitleBarLineTransparency = 1,
+		Tab = Color3.fromRGB(150, 150, 150),
+		Element = Color3.fromRGB(200, 200, 200),
+		ElementBorder = Color3.fromRGB(24, 24, 24),
+		InElementBorder = Color3.fromRGB(36, 36, 36),
+		ElementTransparency = 0.965,
+		ToggleSlider = Color3.fromRGB(240, 240, 240),
+		ToggleToggled = Color3.fromRGB(0, 0, 0),
+		SliderRail = Color3.fromRGB(44, 44, 44),
+		DropdownFrame = Color3.fromRGB(200, 200, 200),
+		DropdownHolder = Color3.fromRGB(4, 4, 4),
+		DropdownBorder = Color3.fromRGB(28, 28, 28),
+		DropdownOption = Color3.fromRGB(200, 200, 200),
+		Keybind = Color3.fromRGB(200, 200, 200),
+		Input = Color3.fromRGB(200, 200, 200),
+		InputFocused = Color3.fromRGB(0, 0, 0),
+		InputIndicator = Color3.fromRGB(240, 240, 240),
+		Dialog = Color3.fromRGB(3, 3, 3),
+		DialogHolder = Color3.fromRGB(0, 0, 0),
+		DialogHolderLine = Color3.fromRGB(18, 18, 18),
+		DialogButton = Color3.fromRGB(10, 10, 10),
+		DialogButtonBorder = Color3.fromRGB(36, 36, 36),
+		DialogBorder = Color3.fromRGB(34, 34, 34),
+		DialogInput = Color3.fromRGB(8, 8, 8),
+		DialogInputLine = Color3.fromRGB(240, 240, 240),
+		Text = Color3.fromRGB(245, 245, 245),
+		SubText = Color3.fromRGB(128, 128, 128),
+		SearchHighlight = Color3.fromRGB(255, 214, 10),
+		Hover = Color3.fromRGB(200, 200, 200),
+		HoverChange = 0.06,
+		HoverTransparency = 0.965,
+		PressedTransparency = 0.93,
+		TonalBackground = Color3.fromRGB(14, 14, 14),
+		TonalText = Color3.fromRGB(230, 230, 230),
+		ShineEnabled = true,
+		Shine = {
+			Speed = 0.4,
+			RotationSpeed = 20,
+			Intensity = 0.012,
+			Width = 0.2,
+			Breathe = 0.1,
+			Sway = 12,
+			Highlight = Color3.fromRGB(70, 70, 70),
+			Depth = Color3.fromRGB(0, 0, 0),
+			ColorSequence = ColorSequence.new({
+				ColorSequenceKeypoint.new(0, Color3.fromRGB(0, 0, 0)),
+				ColorSequenceKeypoint.new(0.28, Color3.fromRGB(0, 0, 0)),
+				ColorSequenceKeypoint.new(0.5, Color3.fromRGB(0, 0, 0)),
+				ColorSequenceKeypoint.new(0.72, Color3.fromRGB(0, 0, 0)),
+				ColorSequenceKeypoint.new(1, Color3.fromRGB(0, 0, 0)),
+			}),
+		},
+		StrokeShine = true,
+		StrokeDark = Color3.fromRGB(36, 36, 36),
+		ButtonGradient = {
+			Background = ColorSequence.new({
+				ColorSequenceKeypoint.new(0, Color3.fromRGB(10, 10, 10)),
+				ColorSequenceKeypoint.new(1, Color3.fromRGB(0, 0, 0)),
+			}),
+			Stroke = ColorSequence.new({
+				ColorSequenceKeypoint.new(0, Color3.fromRGB(24, 24, 24)),
+				ColorSequenceKeypoint.new(0.5, Color3.fromRGB(70, 70, 70)),
+				ColorSequenceKeypoint.new(1, Color3.fromRGB(24, 24, 24)),
+			}),
+		},
+	},
 }
 
 local Library = {
-	Version = "none",
+	Version = "2.0.0",
 
 	OpenFrames = {},
 	Options = {},
@@ -9837,14 +10090,23 @@ end)()
 Components.Tooltip = (function()
 	local New = Creator.New
 
+	local HoverTime = 0.5
 	local HoldTime = 0.45
+	local WarmTime = 0.08
+	local WarmWindow = 0.4
 	local MaxWidth = 240
 	local Margin = 8
 	local Gap = 8
+	local Slide = 4
+	local MoveCancel = 10
+	local Settle = 0.2
 
 	local Tooltip = {}
 	local Holder, Stroke, Label
-	local Shown
+	local Shown = nil
+	local Follow = nil
+	local Token = 0
+	local LastHidden = 0
 
 	local function Build()
 		if Holder and Holder.Parent then
@@ -9882,6 +10144,7 @@ Components.Tooltip = (function()
 			Size = UDim2.fromOffset(0, 0),
 			BackgroundTransparency = 1,
 			Visible = false,
+			Active = false,
 			ZIndex = 1,
 			ZLayer = "Tooltip",
 			Parent = Library.GUI,
@@ -9911,120 +10174,325 @@ Components.Tooltip = (function()
 		TweenService:Create(Label, Info, { TextTransparency = Visible and 0 or 1 }):Play()
 	end
 
-	local function Hide(Owner)
-		if Owner and Shown ~= Owner then
-			return
+	local function Reachable(Target)
+		local Object = Target
+
+		while Object do
+			if Object:IsA("GuiObject") and not Object.Visible then
+				return false
+			end
+
+			if Object:IsA("LayerCollector") then
+				return Object.Enabled
+			end
+
+			Object = Object.Parent
 		end
 
-		Shown = nil
-
-		if Holder and Holder.Parent then
-			Fade(false, 0.15)
-
-			task.delay(0.16, function()
-				if not Shown and Holder and Holder.Parent then
-					Holder.Visible = false
-				end
-			end)
-		end
+		return false
 	end
 
-	local function Show(Owner, Target, Text)
-		Build()
+	local function Clipped(Target)
+		local Center = Target.AbsolutePosition + Target.AbsoluteSize / 2
+		local Object = Target.Parent
 
-		Shown = Owner
+		while Object do
+			if Object:IsA("ScrollingFrame") then
+				local Position, Size = Object.AbsolutePosition, Object.AbsoluteSize
 
-		Holder.BackgroundTransparency = 1
-		Stroke.Transparency = 1
-		Label.TextTransparency = 1
+				if Center.X < Position.X or Center.X > Position.X + Size.X or Center.Y < Position.Y or Center.Y > Position.Y + Size.Y then
+					return true
+				end
+			end
 
-		Creator.SetText(Label, Text)
-		Holder.Visible = true
-
-		RunService.Heartbeat:Wait()
-
-		if Shown ~= Owner or not Target.Parent or not Holder.Parent then
-			return
+			Object = Object.Parent
 		end
 
+		return false
+	end
+
+	local function Measure(Target, Placement)
 		local Origin = Library.GUI.AbsolutePosition
 		local Screen = Library.GUI.AbsoluteSize
 		local Size = Holder.AbsoluteSize
 		local Position = Target.AbsolutePosition - Origin
 		local Center = Position.X + Target.AbsoluteSize.X / 2
 		local X = math.clamp(Center - Size.X / 2, Margin, math.max(Screen.X - Size.X - Margin, Margin))
-		local Y = Position.Y - Size.Y - Gap
+		local Above = Position.Y - Size.Y - Gap
+		local Below = Position.Y + Target.AbsoluteSize.Y + Gap
+		local Y = Placement == "Bottom" and Below or Above
 
 		if Y < Margin then
-			Y = Position.Y + Target.AbsoluteSize.Y + Gap
+			Y = Below
+		elseif Y + Size.Y > Screen.Y - Margin then
+			Y = Above
 		end
 
-		Y = math.clamp(Y, Margin, math.max(Screen.Y - Size.Y - Margin, Margin))
+		return X, math.clamp(Y, Margin, math.max(Screen.Y - Size.Y - Margin, Margin)), Y == Below
+	end
 
-		Holder.Position = UDim2.fromOffset(X, Y)
+	local function Dismiss(Owner, Instant)
+		if Owner and Shown ~= Owner then
+			return
+		end
 
-		Fade(true, 0.2)
+		Shown = nil
+		Token += 1
+		LastHidden = os.clock()
+
+		if Follow then
+			Follow:Disconnect()
+			Follow = nil
+		end
+
+		if not (Holder and Holder.Parent) then
+			return
+		end
+
+		if Instant then
+			Holder.Visible = false
+			Holder.BackgroundTransparency = 1
+			Stroke.Transparency = 1
+			Label.TextTransparency = 1
+			return
+		end
+
+		Fade(false, 0.15)
+
+		local Current = Token
+
+		task.delay(0.16, function()
+			if Current == Token and not Shown and Holder and Holder.Parent then
+				Holder.Visible = false
+			end
+		end)
+	end
+
+	local function Present(Owner, Target, Text, Placement)
+		Build()
+
+		local Warm = Shown ~= nil and Holder.Visible
+
+		Token += 1
+		Shown = Owner
+
+		local Current = Token
+
+		if Follow then
+			Follow:Disconnect()
+			Follow = nil
+		end
+
+		Creator.SetText(Label, Text)
+
+		if not Warm then
+			Holder.BackgroundTransparency = 1
+			Stroke.Transparency = 1
+			Label.TextTransparency = 1
+		end
+
+		Holder.Visible = true
+
+		RunService.Heartbeat:Wait()
+
+		if Current ~= Token or Shown ~= Owner or not Target.Parent or not Holder.Parent then
+			return
+		end
+
+		local X, Y, Below = Measure(Target, Placement)
+		local Started = os.clock()
+
+		if Warm then
+			TweenService:Create(Holder, TweenInfo.new(0.15, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
+				Position = UDim2.fromOffset(X, Y),
+			}):Play()
+		else
+			Holder.Position = UDim2.fromOffset(X, Y + (Below and Slide or -Slide))
+
+			TweenService:Create(Holder, TweenInfo.new(Settle, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
+				Position = UDim2.fromOffset(X, Y),
+			}):Play()
+		end
+
+		Fade(true, Settle)
+
+		Follow = RunService.Heartbeat:Connect(function()
+			if Library.Unloaded or Library.DialogOpen or not Target.Parent or not Reachable(Target) or Clipped(Target) then
+				Dismiss(Owner)
+				return
+			end
+
+			if os.clock() - Started >= Settle then
+				local NextX, NextY = Measure(Target, Placement)
+
+				Holder.Position = UDim2.fromOffset(NextX, NextY)
+			end
+		end)
+	end
+
+	function Tooltip.Hide(Owner, Instant)
+		Dismiss(Owner, Instant)
 	end
 
 	function Tooltip.Bind(Target, Value)
 		local Entry = {
 			Text = nil,
-			Delay = HoldTime,
+			Delay = nil,
+			Placement = "Auto",
+			Session = 0,
+			Hovering = false,
+			Pressed = false,
 		}
 
-		local Session = 0
+		local Connections = {}
 
 		function Entry:Set(Spec)
 			if type(Spec) == "table" then
-				Entry.Text = Spec.Text
-				Entry.Delay = tonumber(Spec.Delay) or HoldTime
+				Entry.Text = Spec.Text ~= nil and tostring(Spec.Text) or nil
+				Entry.Delay = tonumber(Spec.Delay)
+				Entry.Placement = Spec.Placement == "Bottom" and "Bottom" or Spec.Placement == "Top" and "Top" or "Auto"
 			else
 				Entry.Text = Spec ~= nil and tostring(Spec) or nil
-				Entry.Delay = HoldTime
+				Entry.Delay = nil
+				Entry.Placement = "Auto"
 			end
 		end
 
 		function Entry:SetText(Text)
 			Entry.Text = Text ~= nil and tostring(Text) or nil
 
-			if Shown == Entry and Entry.Text and Label then
+			if Shown == Entry and Entry.Text and Entry.Text ~= "" and Label then
 				Creator.SetText(Label, Entry.Text)
+			elseif Shown == Entry then
+				Dismiss(Entry)
 			end
+		end
+
+		local function Cancel()
+			Entry.Session += 1
+		end
+
+		local function CanShow()
+			return Entry.Text ~= nil
+				and Entry.Text ~= ""
+				and not Library.Unloaded
+				and not Library.DialogOpen
+				and Target.Parent ~= nil
+				and Reachable(Target)
+				and not Clipped(Target)
+		end
+
+		local function Schedule(Time, Gate)
+			Cancel()
+
+			local Current = Entry.Session
+
+			task.delay(Time, function()
+				if Current ~= Entry.Session or not CanShow() then
+					return
+				end
+
+				if Gate and not Gate() then
+					return
+				end
+
+				Present(Entry, Target, Entry.Text, Entry.Placement)
+			end)
+		end
+
+		function Entry:Show()
+			if CanShow() then
+				Cancel()
+				Present(Entry, Target, Entry.Text, Entry.Placement)
+			end
+		end
+
+		function Entry:Hide()
+			Cancel()
+			Dismiss(Entry)
+		end
+
+		function Entry:Destroy()
+			Cancel()
+			Dismiss(Entry, true)
+
+			for _, Connection in ipairs(Connections) do
+				Connection:Disconnect()
+			end
+
+			table.clear(Connections)
 		end
 
 		Entry:Set(Value)
 
-		Creator.AddSignal(Target.InputBegan, function(Input)
-			if Input.UserInputType ~= Enum.UserInputType.MouseButton1 and Input.UserInputType ~= Enum.UserInputType.Touch then
+		local function IsTouchOnly()
+			return UserInputService.TouchEnabled and not UserInputService.MouseEnabled
+		end
+
+		HoverGate.Bind(Target, function()
+			if IsTouchOnly() then
 				return
 			end
 
-			if Entry.Text == nil or Entry.Text == "" then
+			Entry.Hovering = true
+
+			local Warm = Shown ~= nil or os.clock() - LastHidden < WarmWindow
+
+			Schedule(Warm and WarmTime or Entry.Delay or HoverTime, function()
+				return Entry.Hovering and not Guard.Current("Pointer")
+			end)
+		end, function()
+			Entry.Hovering = false
+			Cancel()
+
+			if not Entry.Pressed then
+				Dismiss(Entry)
+			end
+		end)
+
+		table.insert(Connections, Creator.AddSignal(Target.InputBegan, function(Input)
+			local Type = Input.UserInputType
+
+			if Type ~= Enum.UserInputType.MouseButton1 and Type ~= Enum.UserInputType.Touch then
 				return
 			end
 
-			Session += 1
+			local IsTouch = Type == Enum.UserInputType.Touch
+			local Origin = Vector2.new(Input.Position.X, Input.Position.Y)
 
-			local Current = Session
-			local Held = true
+			Entry.Pressed = true
 
-			Input.Changed:Connect(function()
+			if IsTouch then
+				Schedule(Entry.Delay or HoldTime, function()
+					return Entry.Pressed
+				end)
+			else
+				Cancel()
+			end
+
+			local Link
+			Link = Input.Changed:Connect(function()
 				if Input.UserInputState == Enum.UserInputState.End then
-					Held = false
-					Hide(Entry)
+					Entry.Pressed = false
+					Link:Disconnect()
+
+					if IsTouch or not Entry.Hovering then
+						Cancel()
+						Dismiss(Entry)
+					end
+
+					return
+				end
+
+				if IsTouch and Shown ~= Entry and (Vector2.new(Input.Position.X, Input.Position.Y) - Origin).Magnitude > MoveCancel then
+					Cancel()
 				end
 			end)
+		end))
 
-			task.delay(Entry.Delay, function()
-				if Held and Current == Session and not Library.Unloaded and Entry.Text and Entry.Text ~= "" then
-					Show(Entry, Target, Entry.Text)
-				end
-			end)
-		end)
-
-		Creator.AddSignal(Target.Destroying, function()
-			Hide(Entry)
-		end)
+		table.insert(Connections, Creator.AddSignal(Target.Destroying, function()
+			Entry:Destroy()
+		end))
 
 		return Entry
 	end
@@ -12665,6 +13133,83 @@ Components.Popup = (function()
 		return Popup
 	end
 
+	local Held = {}
+	local Watch = nil
+
+	local function Inside(Object)
+		for _, Item in ipairs(Popup.Active) do
+			if Item.Root and Object:IsDescendantOf(Item.Root) then
+				return true
+			end
+		end
+
+		return false
+	end
+
+	local function Freeze(Scroller)
+		if Held[Scroller] or Inside(Scroller) then
+			return
+		end
+
+		local Entry = { State = Scroller.ScrollingEnabled }
+
+		Entry.Signal = Scroller:GetPropertyChangedSignal("ScrollingEnabled"):Connect(function()
+			if Scroller.ScrollingEnabled then
+				Entry.State = true
+				Scroller.ScrollingEnabled = false
+			end
+		end)
+
+		Held[Scroller] = Entry
+		Scroller.ScrollingEnabled = false
+	end
+
+	local function Thaw(Scroller)
+		local Entry = Held[Scroller]
+
+		if not Entry then
+			return
+		end
+
+		Held[Scroller] = nil
+		Entry.Signal:Disconnect()
+
+		if Scroller.Parent then
+			Scroller.ScrollingEnabled = Entry.State
+		end
+	end
+
+	function Popup:Engage()
+		local Root = Popup.Window and Popup.Window.Root
+
+		if not Root or Watch then
+			return
+		end
+
+		for _, Object in ipairs(Root:GetDescendants()) do
+			if Object:IsA("ScrollingFrame") then
+				Freeze(Object)
+			end
+		end
+
+		Watch = Root.DescendantAdded:Connect(function(Object)
+			if Object:IsA("ScrollingFrame") then
+				task.defer(Freeze, Object)
+			end
+		end)
+	end
+
+	function Popup:Disengage()
+		if Watch then
+			Watch:Disconnect()
+			Watch = nil
+		end
+
+		for Scroller in pairs(table.clone(Held)) do
+			Thaw(Scroller)
+		end
+	end
+
 	local Tones = {
 		Danger = "DangerBackground",
 		Success = "SuccessBackground",
@@ -12935,6 +13480,10 @@ Components.Popup = (function()
 			NewPopup.Opened = true
 			table.insert(Popup.Active, NewPopup)
 
+			if #Popup.Active == 1 then
+				Popup:Engage()
+			end
+
 			task.spawn(function()
 				if Anchored then
 					RenderStepped:Wait()
@@ -12974,6 +13523,10 @@ Components.Popup = (function()
 
 			if Index then
 				table.remove(Popup.Active, Index)
+			end
+
+			if #Popup.Active == 0 then
+				Popup:Disengage()
 			end
 
 			if NewPopup.Outside then
@@ -13589,6 +14142,9 @@ Components.Tab = (function()
 			setmetatable(Section, Elements)
 			return Section
 		end
+
+		Tab.Section = Tab.AddSection
+		Tab.CreateSection = Tab.AddSection
 
 		function Tab:SetDescription(Text)
 			Tab.Description = Text or ""
@@ -14634,6 +15190,9 @@ Components.Window = (function()
 		function Window:AddTab(TabConfig)
 			return TabModule:New(TabConfig.Title, TabConfig.Icons or TabConfig.Icon, Window.TabHolder, TabConfig.Description)
 		end
+
+		Window.Tab = Window.AddTab
+		Window.CreateTab = Window.AddTab
 
 		Creator.AddSignal(Window.Root:GetPropertyChangedSignal("AbsoluteSize"), function()
 			if TabModule.Tabs[TabModule.SelectedTab] then
@@ -19958,31 +20517,48 @@ ElementsTable.Slider = (function()
 		local Shown = false
 		local Token = 0
 		local Follow = nil
+		local Lean = 0
+		local LastX = nil
+		local Tail = 5
+		local Lift = 6
 
-		local Scale = New("UIScale", { Scale = 0.98 })
+		local Scale = New("UIScale", { Scale = 0.8 })
 		local Label = New("TextLabel", {
 			Size = UDim2.fromScale(1, 1),
 			BackgroundTransparency = 1,
-			FontFace = Typeface(),
-			TextSize = 11,
+			FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.SemiBold, Enum.FontStyle.Normal),
+			TextSize = 13,
 			ZIndex = 202,
 			ThemeTag = {
-				TextColor3 = "OnText",
+				TextColor3 = "OnAccent",
 			},
+		})
+		local Tip = New("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(0.5, 0, 1, -2),
+			Size = UDim2.fromOffset(10, 10),
+			Rotation = 45,
+			ZIndex = 201,
+			ThemeTag = {
+				BackgroundColor3 = "Accent",
+			},
+		}, {
+			Corner(2),
 		})
 		local Frame = New("Frame", {
 			AnchorPoint = Vector2.new(0.5, 1),
-			Size = UDim2.fromOffset(32, 24),
+			Size = UDim2.fromOffset(38, 28),
 			Visible = false,
 			Active = false,
 			ZIndex = 200,
 			Parent = Options.Library.GUI,
 			ThemeTag = {
-				BackgroundColor3 = "Text",
+				BackgroundColor3 = "Accent",
 			},
 		}, {
-			Corner(8),
+			Corner(14),
 			Scale,
+			Tip,
 			Label,
 		})
 
@@ -20023,14 +20599,24 @@ ElementsTable.Slider = (function()
 			return true
 		end
 
-		local function Place(Lift)
+		local function Place(Offset)
 			local Anchor = Options.Anchor
-			local Origin = Options.Library.GUI.AbsolutePosition
+			local GUI = Options.Library.GUI
+			local Origin = GUI.AbsolutePosition
+			local Half = Frame.AbsoluteSize.X / 2 + 4
+			local X = Anchor.AbsolutePosition.X - Origin.X + Anchor.AbsoluteSize.X / 2
+			local Y = Anchor.AbsolutePosition.Y - Origin.Y - Tail - Lift + (Offset or 0)
 
 			return UDim2.fromOffset(
-				math.floor(Anchor.AbsolutePosition.X - Origin.X + Anchor.AbsoluteSize.X / 2),
-				math.floor(Anchor.AbsolutePosition.Y - Origin.Y - 3 + (Lift or 0))
+				math.floor(math.clamp(X, Half, math.max(GUI.AbsoluteSize.X - Half, Half))),
+				math.floor(Y)
 			)
+		end
+
+		local function Tint(Value, Time)
+			Glide(Frame, Time, { BackgroundTransparency = Value })
+			Glide(Tip, Time, { BackgroundTransparency = Value })
+			Glide(Label, Time, { TextTransparency = Value })
 		end
 
 		local function Vanish()
@@ -20040,11 +20626,14 @@ ElementsTable.Slider = (function()
 			end
 
 			Frame.Visible = false
+			Frame.Rotation = 0
+			Lean = 0
+			LastX = nil
 		end
 
 		function Bubble:Refresh()
 			Label.Text = Options.Text()
-			Frame.Size = UDim2.fromOffset(math.max(32, TextWidth(Label.Text, 11) + 18), 24)
+			Frame.Size = UDim2.fromOffset(math.max(38, TextWidth(Label.Text, 13) + 24), 28)
 		end
 
 		function Bubble:Show()
@@ -20061,15 +20650,18 @@ ElementsTable.Slider = (function()
 			end
 
 			Shown = true
+			Lean = 0
+			LastX = nil
 			Frame.Visible = true
-			Frame.Position = Place(4)
-			Scale.Scale = 0.9
+			Frame.Rotation = 0
+			Frame.Position = Place(8)
+			Scale.Scale = 0.7
 			Frame.BackgroundTransparency = 1
+			Tip.BackgroundTransparency = 1
 			Label.TextTransparency = 1
 
-			Glide(Scale, 0.18, { Scale = 1 })
-			Glide(Frame, 0.18, { BackgroundTransparency = 0 })
-			Glide(Label, 0.18, { TextTransparency = 0 })
+			Glide(Scale, 0.32, { Scale = 1 }, Enum.EasingStyle.Back)
+			Tint(0, 0.16)
 
 			local Elapsed = 0
 
@@ -20084,8 +20676,20 @@ ElementsTable.Slider = (function()
 					return
 				end
 
-				Elapsed = math.min(Elapsed + (Delta or 0.016) / 0.18, 1)
-				Frame.Position = Place(4 * (1 - Elapsed) ^ 3)
+				Delta = math.max(Delta or 0.016, 0.001)
+				Elapsed = math.min(Elapsed + Delta / 0.25, 1)
+
+				local X = Options.Anchor.AbsolutePosition.X
+
+				if LastX then
+					local Target = math.clamp((X - LastX) / Delta * 0.012, -14, 14)
+
+					Lean += (Target - Lean) * math.min(Delta * 16, 1)
+				end
+
+				LastX = X
+				Frame.Rotation = Lean
+				Frame.Position = Place(8 * (1 - Elapsed) ^ 3)
 			end)
 		end
 
@@ -20099,11 +20703,10 @@ ElementsTable.Slider = (function()
 
 			local Current = Token
 
-			Glide(Scale, 0.14, { Scale = 0.94 }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
-			Glide(Frame, 0.14, { BackgroundTransparency = 1 })
-			Glide(Label, 0.14, { TextTransparency = 1 })
+			Glide(Scale, 0.16, { Scale = 0.8 }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+			Tint(1, 0.14)
 
-			task.delay(0.15, function()
+			task.delay(0.17, function()
 				if Current == Token and not Shown then
 					Vanish()
 				end
@@ -21000,6 +21603,7 @@ ElementsTable.Slider = (function()
 			Min = Config.Min,
 			Max = Config.Max,
 			Rounding = Config.Rounding,
+			AutoSensitivity = Config.AutoSensitivity == true,
 			Suffix = Config.Suffix or "",
 			Callback = Config.Callback or function(Value) end,
 			Type = "Slider",
@@ -21026,6 +21630,9 @@ ElementsTable.Slider = (function()
 		local Bubble = nil
 		local Hovering = false
 		local StartFraction = 0
+		local Travelled = 0
+		local LastTravel = 0
+		local LastClock = 0
 
 		local function GetFraction()
 			local Range = Slider.Max - Slider.Min
@@ -21109,6 +21716,9 @@ ElementsTable.Slider = (function()
 			end,
 			Began = function()
 				StartFraction = GetFraction()
+				Travelled = 0
+				LastTravel = 0
+				LastClock = os.clock()
 				SetShape("Active")
 
 				if Bubble then
@@ -21117,7 +21727,23 @@ ElementsTable.Slider = (function()
 			end,
 			Update = function(Travel)
 				local Width = math.max(View.Rail.AbsoluteSize.X, 1)
-				local Fraction = math.clamp(StartFraction + Travel / Width, 0, 1)
+
+				if Slider.AutoSensitivity then
+					local Now = os.clock()
+					local Delta = Travel - LastTravel
+					local Elapsed = math.max(Now - LastClock, 1 / 240)
+					local Steps = math.max((Slider.Max - Slider.Min) * 10 ^ Slider.Rounding, 1)
+					local Fine = math.clamp(Width / Steps, 0.12, 1)
+					local Speed = math.clamp(math.abs(Delta) / Elapsed / (Width * 1.5), 0, 1)
+
+					Travelled += Delta * (Fine + (1 - Fine) * Speed)
+					LastTravel = Travel
+					LastClock = Now
+				else
+					Travelled = Travel
+				end
+
+				local Fraction = math.clamp(StartFraction + Travelled / Width, 0, 1)
 				local Value = Library:Round(Slider.Min + (Slider.Max - Slider.Min) * Fraction, Slider.Rounding)
 
 				if Value ~= Slider.Value then
@@ -22638,7 +23264,7 @@ local function Reflow(Container)
 end
 
 for _, ElementComponent in pairs(ElementsTable) do
-	Elements["Add" .. ElementComponent.__type] = function(self, Idx, Config)
+	local ElementMethod = function(self, Idx, Config)
 		ElementComponent.Container = self.Container
 		ElementComponent.Type = self.Type
 		ElementComponent.ScrollFrame = self.ScrollFrame
@@ -22720,6 +23346,12 @@ for _, ElementComponent in pairs(ElementsTable) do
 
 		return Result
 	end
+
+	local ElementName = ElementComponent.__type
+
+	Elements["Add" .. ElementName] = ElementMethod
+	Elements[ElementName] = ElementMethod
+	Elements["Create" .. ElementName] = ElementMethod
 end
 
 Library.Elements = Elements
