@@ -17234,11 +17234,98 @@ ElementsTable.Dropdown = (function()
 		return { Width = 160, Height = 30, Radius = 15 }
 	end
 
+	VariantTable.Menu = function(Context)
+		return {
+			Width = 160,
+			Height = 34,
+			Radius = 9,
+			Menu = true,
+			Fill = 0.94,
+			PanelRadius = 10,
+			ItemRadius = 7,
+			Inset = 4,
+		}
+	end
+
+	VariantTable.Field = function(Context)
+		return {
+			Width = 170,
+			Height = 32,
+			Radius = 10,
+			Menu = true,
+			Field = true,
+			Fill = 0.93,
+			PanelRadius = 12,
+			ItemRadius = 9,
+			Inset = 6,
+		}
+	end
+
 	function Element:New(Idx, Config)
 		local Library = self.Library
+		local Meta = {}
+
+		local function Normalize(List)
+			table.clear(Meta)
+
+			if type(List) ~= "table" then
+				return List
+			end
+
+			local Plain = true
+
+			for _, Entry in next, List do
+				if type(Entry) == "table" then
+					Plain = false
+					break
+				end
+			end
+
+			if Plain then
+				return List
+			end
+
+			local Names = {}
+
+			for _, Entry in ipairs(List) do
+				if type(Entry) == "table" then
+					local Name = Entry.Value or Entry.Name or Entry.Title or Entry[1]
+
+					if Name ~= nil then
+						Name = tostring(Name)
+						Meta[Name] = Entry
+						table.insert(Names, Name)
+					end
+				else
+					table.insert(Names, Entry)
+				end
+			end
+
+			return Names
+		end
+
+		local function Detail(Value)
+			local Description, Icon
+			local Extra = type(Config.Details) == "table" and Config.Details[Value] or nil
+			local Entry = Meta[Value]
+
+			if type(Extra) == "string" then
+				Description = Extra
+			elseif type(Extra) == "table" then
+				Description = Extra.Description or Extra.Desc
+				Icon = Extra.Icon or Extra.Icons
+			end
+
+			if Entry then
+				Description = Entry.Description or Entry.Desc or Description
+				Icon = Entry.Icon or Entry.Icons or Icon
+			end
+
+			return Description, Icon
+		end
 
 		local Dropdown = {
-			Values = Config.Values,
+			Values = Normalize(Config.Values),
 			Value = Config.Default,
 			Multi = Config.Multi,
 			Buttons = {},
@@ -17260,14 +17347,23 @@ ElementsTable.Dropdown = (function()
 		Dropdown.SetTitle = DropdownFrame.SetTitle
 		Dropdown.SetDesc = DropdownFrame.SetDesc
 
+		local IsMenu = Shape.Menu == true
+		local IsField = Shape.Field == true
+		local MenuGap = 4
+		local MenuMaxHeight = 260
+		local PanelRadius = Shape.PanelRadius or 7
+		local ItemRadius = Shape.ItemRadius or 7
+		local ListInset = Shape.Inset or 5
+		local RestFill = Shape.Fill or 0.9
+
 		local DropdownDisplay = New("TextLabel", {
 			FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal),
 			Text = "Value",
 			TextColor3 = Color3.fromRGB(240, 240, 240),
-			TextSize = 13,
+			TextSize = IsMenu and 12 or 13,
 			TextXAlignment = Enum.TextXAlignment.Left,
-			Size = UDim2.new(1, -30, 0, 14),
-			Position = UDim2.new(0, 8, 0.5, 0),
+			Size = IsMenu and UDim2.new(1, -38, 0, 14) or UDim2.new(1, -30, 0, 14),
+			Position = UDim2.new(0, IsMenu and 12 or 8, 0.5, 0),
 			AnchorPoint = Vector2.new(0, 0.5),
 			BackgroundColor3 = Color3.fromRGB(255, 255, 255),
 			BackgroundTransparency = 1,
@@ -17279,48 +17375,95 @@ ElementsTable.Dropdown = (function()
 
 		local DropdownIco = New("ImageLabel", {
 			Image = "rbxassetid://115013195412611",
-			Size = UDim2.fromOffset(16, 16),
+			Size = IsMenu and UDim2.fromOffset(14, 14) or UDim2.fromOffset(16, 16),
 			AnchorPoint = Vector2.new(1, 0.5),
-			Position = UDim2.new(1, -8, 0.5, 0),
+			Position = UDim2.new(1, IsMenu and -12 or -8, 0.5, 0),
 			BackgroundTransparency = 1,
+			ImageTransparency = (IsMenu and not IsField) and 0.4 or 0,
 			ThemeTag = {
-				ImageColor3 = "SubText",
+				ImageColor3 = (IsMenu and not IsField) and "Text" or "SubText",
 			},
 		})
 
-		local DropdownInner = New("TextButton", {
-			Size = UDim2.fromOffset(Shape.Width, Shape.Height),
-			Position = UDim2.new(1, -10, 0.5, 0),
-			AnchorPoint = Vector2.new(1, 0.5),
-			BackgroundTransparency = 0.9,
-			Parent = DropdownFrame.Frame,
-			ThemeTag = {
-				BackgroundColor3 = "DropdownFrame",
-			},
-		}, {
-			New("UICorner", {
-				CornerRadius = UDim.new(0, Shape.Radius),
-			}),
-			New("UIStroke", {
+		if IsField then
+			IconService.Apply(DropdownIco, "chevrons-up-down")
+		end
+
+		local IcoScale = New("UIScale", { Scale = 1, Parent = DropdownIco })
+
+		local InnerStroke
+
+		if IsField then
+			InnerStroke = New("UIStroke", {
+				Transparency = 1,
+				ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+				ThemeTag = {
+					Color = "Accent",
+				},
+			})
+		elseif not IsMenu then
+			InnerStroke = New("UIStroke", {
 				Transparency = 0.5,
 				ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 				ThemeTag = {
 					Color = "InElementBorder",
 				},
+			})
+		end
+
+		local DropdownInner = New("TextButton", {
+			Size = UDim2.fromOffset(Shape.Width, Shape.Height),
+			Position = UDim2.new(1, -10, 0.5, 0),
+			AnchorPoint = Vector2.new(1, 0.5),
+			BackgroundTransparency = IsMenu and RestFill or 0.9,
+			Parent = DropdownFrame.Frame,
+			ThemeTag = {
+				BackgroundColor3 = IsMenu and "Text" or "DropdownFrame",
+			},
+		}, {
+			New("UICorner", {
+				CornerRadius = UDim.new(0, Shape.Radius),
 			}),
+			InnerStroke,
 			DropdownIco,
 			DropdownDisplay,
 		})
 
+		local InnerHover = false
+
+		local function PaintInner()
+			if not IsMenu then
+				return
+			end
+
+			local Hot = InnerHover or (IsField and Dropdown.Opened)
+
+			Glide(DropdownInner, 0.18, { BackgroundTransparency = Hot and 0.9 or RestFill })
+
+			if IsField and InnerStroke then
+				Glide(InnerStroke, 0.18, { Transparency = Dropdown.Opened and 0.6 or 1 })
+			end
+		end
+
+		if IsMenu then
+			HoverGate.Bind(DropdownInner, function()
+				InnerHover = true
+				PaintInner()
+			end, function()
+				InnerHover = false
+				PaintInner()
+			end)
+		end
+
 		local DropdownListLayout = New("UIListLayout", {
-			Padding = UDim.new(0, 3),
+			Padding = UDim.new(0, IsMenu and 2 or 3),
 		})
 
 		local SearchOffset = Config.Search and 38 or 0
 
 		local DropdownScrollFrame = New("ScrollingFrame", {
-			Size = UDim2.new(1, -5, 1, -(10 + SearchOffset)),
-			Position = UDim2.fromOffset(5, 5 + SearchOffset),
+			Size = UDim2.new(1, -ListInset, 1, -(ListInset * 2 + SearchOffset)),
+			Position = UDim2.fromOffset(ListInset, ListInset + SearchOffset),
 			BackgroundTransparency = 1,
 			BottomImage = "rbxassetid://6889812791",
 			MidImage = "rbxassetid://6889812721",
@@ -17337,36 +17480,49 @@ ElementsTable.Dropdown = (function()
 			DropdownListLayout,
 		})
 
+		local PanelAnchorX = IsField and 1 or 0
+		local PanelScale = IsMenu and New("UIScale", { Scale = 1 }) or nil
+		local PanelShadow = New("ImageLabel", {
+			BackgroundTransparency = 1,
+			Image = "http://www.roblox.com/asset/?id=5554236805",
+			ScaleType = Enum.ScaleType.Slice,
+			SliceCenter = Rect.new(23, 23, 277, 277),
+			Size = UDim2.fromScale(1, 1) + UDim2.fromOffset(30, 30),
+			Position = UDim2.fromOffset(-15, -15),
+			ImageColor3 = Color3.fromRGB(0, 0, 0),
+			ImageTransparency = 0.1,
+			ThemeTag = {
+				ImageTransparency = "ShadowTransparency",
+			},
+		})
+		local ShadowGoal = PanelShadow.ImageTransparency
+		local OpensUp = false
+
 		local DropdownHolderFrame = New("Frame", {
-			Size = UDim2.fromScale(1, 0.6),
+			Size = IsMenu and UDim2.fromScale(1, 1) or UDim2.fromScale(1, 0.6),
+			AnchorPoint = IsMenu and Vector2.new(PanelAnchorX, 0) or Vector2.zero,
+			Position = IsMenu and UDim2.fromScale(PanelAnchorX, 0) or UDim2.fromOffset(0, 0),
 			ThemeTag = {
 				BackgroundColor3 = "DropdownHolder",
 			},
 		}, {
 			DropdownScrollFrame,
 			New("UICorner", {
-				CornerRadius = UDim.new(0, 7),
+				CornerRadius = UDim.new(0, PanelRadius),
 			}),
-			New("UIStroke", {
+			not IsMenu and New("UIStroke", {
 				ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 				ThemeTag = {
 					Color = "DropdownBorder",
 				},
-			}),
-			New("ImageLabel", {
-				BackgroundTransparency = 1,
-				Image = "http://www.roblox.com/asset/?id=5554236805",
-				ScaleType = Enum.ScaleType.Slice,
-				SliceCenter = Rect.new(23, 23, 277, 277),
-				Size = UDim2.fromScale(1, 1) + UDim2.fromOffset(30, 30),
-				Position = UDim2.fromOffset(-15, -15),
-				ImageColor3 = Color3.fromRGB(0, 0, 0),
-				ImageTransparency = 0.1,
-				ThemeTag = {
-					ImageTransparency = "ShadowTransparency",
-				},
-			}),
+			}) or nil,
+			PanelShadow,
+			PanelScale,
 		})
+
+		local function PanelPosition(OffsetY)
+			return UDim2.new(PanelAnchorX, 0, OpensUp and 1 or 0, OffsetY)
+		end
 
 		local SearchField
 		local EmptyLabel
@@ -17403,13 +17559,44 @@ ElementsTable.Dropdown = (function()
 		}, {
 			DropdownHolderFrame,
 			New("UISizeConstraint", {
-				MinSize = Vector2.new(170, 0),
+				MinSize = Vector2.new(IsMenu and Shape.Width or 170, 0),
 			}),
 		})
 		table.insert(Library.OpenFrames, DropdownHolderCanvas)
 
 		local function RecalculateListPosition()
 			local Anchor = DropdownInner.AbsolutePosition - Library.GUI.AbsolutePosition
+
+			if IsMenu then
+				local Width = DropdownHolderCanvas.Size.X.Offset
+				local Height = DropdownHolderCanvas.Size.Y.Offset
+				local Left = Anchor.X
+				local Below = Anchor.Y + DropdownInner.AbsoluteSize.Y + MenuGap
+
+				if IsField then
+					Left = Anchor.X + DropdownInner.AbsoluteSize.X - Width
+				end
+
+				Left = math.max(4, math.min(Left, Camera.ViewportSize.X - Width - 4))
+
+				local Up = false
+
+				if Below + Height > Camera.ViewportSize.Y - 4 and Anchor.Y - MenuGap - Height >= 4 then
+					Below = Anchor.Y - MenuGap - Height
+					Up = true
+				end
+
+				if Up ~= OpensUp then
+					OpensUp = Up
+					DropdownHolderFrame.AnchorPoint = Vector2.new(PanelAnchorX, Up and 1 or 0)
+					DropdownHolderFrame.Position = PanelPosition(0)
+				end
+
+				DropdownHolderCanvas.Position = UDim2.fromOffset(Left, Below)
+
+				return
+			end
+
 			local Add = 0
 			if Camera.ViewportSize.Y - Anchor.Y < DropdownHolderCanvas.AbsoluteSize.Y - 5 then
 				Add = DropdownHolderCanvas.AbsoluteSize.Y
@@ -17422,7 +17609,21 @@ ElementsTable.Dropdown = (function()
 
 		local ListSizeX = 0
 		local function RecalculateListSize()
-			local Content = DropdownListLayout.AbsoluteContentSize.Y + 10 + SearchOffset
+			local Content = DropdownListLayout.AbsoluteContentSize.Y + (IsMenu and ListInset * 2 or 10) + SearchOffset
+
+			if IsMenu then
+				local Width = math.max(ListSizeX, DropdownInner.AbsoluteSize.X)
+
+				if SearchField and SearchField.Needle() ~= "" then
+					DropdownHolderCanvas.Size = UDim2.fromOffset(Width, math.clamp(Content, SearchOffset + 40, MenuMaxHeight))
+				else
+					DropdownHolderCanvas.Size = UDim2.fromOffset(Width, math.min(Content, MenuMaxHeight))
+				end
+
+				RecalculateListPosition()
+
+				return
+			end
 
 			if SearchField and SearchField.Needle() ~= "" then
 				DropdownHolderCanvas.Size = UDim2.fromOffset(ListSizeX, math.clamp(Content, SearchOffset + 40, 392))
@@ -17450,7 +17651,11 @@ ElementsTable.Dropdown = (function()
 		Creator.AddSignal(DropdownInner:GetPropertyChangedSignal("AbsolutePosition"), RecalculateListPosition)
 
 		Creator.AddSignal(DropdownInner.MouseButton1Click, function()
-			Dropdown:Open()
+			if IsMenu and Dropdown.Opened then
+				Dropdown:Close()
+			else
+				Dropdown:Open()
+			end
 		end)
 
 		Creator.AddSignal(UserInputService.InputBegan, function(Input)
@@ -17459,6 +17664,26 @@ ElementsTable.Dropdown = (function()
 				or Input.UserInputType == Enum.UserInputType.Touch
 			then
 				local AbsPos, AbsSize = DropdownHolderFrame.AbsolutePosition, DropdownHolderFrame.AbsoluteSize
+
+				if IsMenu then
+					local Point = Vector2.new(Input.Position.X, Input.Position.Y)
+					local InnerPos, InnerSize = DropdownInner.AbsolutePosition, DropdownInner.AbsoluteSize
+					local OverInner = Point.X >= InnerPos.X
+						and Point.X <= InnerPos.X + InnerSize.X
+						and Point.Y >= InnerPos.Y
+						and Point.Y <= InnerPos.Y + InnerSize.Y
+					local OverList = Point.X >= AbsPos.X
+						and Point.X <= AbsPos.X + AbsSize.X
+						and Point.Y >= AbsPos.Y
+						and Point.Y <= AbsPos.Y + AbsSize.Y
+
+					if not OverInner and not OverList then
+						Dropdown:Close()
+					end
+
+					return
+				end
+
 				if
 					Mouse.X < AbsPos.X
 					or Mouse.X > AbsPos.X + AbsSize.X
@@ -17476,9 +17701,53 @@ ElementsTable.Dropdown = (function()
 
 		function Dropdown:Open()
 			OpenToken = OpenToken + 1
+
+			local Token = OpenToken
+
 			Dropdown.Opened = true
 			ScrollFrame.ScrollingEnabled = false
+
+			if IsMenu and not DropdownHolderCanvas.Visible then
+				ShadowGoal = PanelShadow.ImageTransparency
+			end
+
 			DropdownHolderCanvas.Visible = true
+
+			if IsMenu then
+				RecalculateListSize()
+				PaintInner()
+
+				local Start = OpensUp and 6 or -6
+
+				DropdownHolderFrame.Position = PanelPosition(Start)
+				DropdownHolderFrame.Size = UDim2.fromScale(1, 0.55)
+				DropdownHolderFrame.BackgroundTransparency = 1
+				PanelScale.Scale = 0.96
+				PanelShadow.ImageTransparency = 1
+
+				Glide(PanelScale, 0.5, { Scale = 1 })
+				Glide(DropdownHolderFrame, 0.5, { Position = PanelPosition(0), Size = UDim2.fromScale(1, 1) })
+				Glide(DropdownHolderFrame, 0.22, { BackgroundTransparency = 0 })
+				Glide(PanelShadow, 0.45, { ImageTransparency = ShadowGoal })
+
+				if IsField then
+					Glide(IcoScale, 0.12, { Scale = 1.25 })
+					task.delay(0.12, function()
+						if Token == OpenToken then
+							Glide(IcoScale, 0.45, { Scale = 1 }, Enum.EasingStyle.Back)
+						end
+					end)
+				else
+					Glide(DropdownIco, 0.45, { Rotation = 180 }, Enum.EasingStyle.Back)
+				end
+
+				for Order, Option in ipairs(Options) do
+					Option:Enter(0.05 + math.min(Order - 1, 8) * 0.03)
+				end
+
+				return
+			end
+
 			DropdownHolderFrame.Size = UDim2.fromScale(1, 0.45)
 			DropdownHolderFrame.BackgroundTransparency = 0.7
 
@@ -17507,7 +17776,15 @@ ElementsTable.Dropdown = (function()
 				SearchField:Clear()
 			end
 
-			TweenService:Create(DropdownIco, TweenInfo.new(0.25, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), { Rotation = 0 }):Play()
+			if IsMenu then
+				if not IsField then
+					Glide(DropdownIco, 0.35, { Rotation = 0 }, Enum.EasingStyle.Back)
+				end
+			else
+				TweenService:Create(DropdownIco, TweenInfo.new(0.25, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), { Rotation = 0 }):Play()
+			end
+
+			PaintInner()
 
 			if not DropdownHolderCanvas.Visible then
 				return
@@ -17517,15 +17794,35 @@ ElementsTable.Dropdown = (function()
 				Option:Exit()
 			end
 
-			TweenService:Create(
-				DropdownHolderFrame,
-				TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
-				{ Size = UDim2.fromScale(1, 0.7), BackgroundTransparency = 0.7 }
-			):Play()
+			if IsMenu then
+				Glide(PanelScale, 0.16, { Scale = 0.97 }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+				Glide(
+					DropdownHolderFrame,
+					0.16,
+					{
+						Position = PanelPosition(OpensUp and 4 or -4),
+						Size = UDim2.fromScale(1, 0.75),
+						BackgroundTransparency = 1,
+					},
+					Enum.EasingStyle.Quad,
+					Enum.EasingDirection.In
+				)
+				Glide(PanelShadow, 0.16, { ImageTransparency = 1 }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+			else
+				TweenService:Create(
+					DropdownHolderFrame,
+					TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+					{ Size = UDim2.fromScale(1, 0.7), BackgroundTransparency = 0.7 }
+				):Play()
+			end
 
-			task.delay(0.14, function()
+			task.delay(IsMenu and 0.16 or 0.14, function()
 				if Token == OpenToken then
 					DropdownHolderCanvas.Visible = false
+
+					if IsMenu then
+						PanelShadow.ImageTransparency = ShadowGoal
+					end
 				end
 			end)
 		end
@@ -17605,6 +17902,13 @@ ElementsTable.Dropdown = (function()
 
 				Count = Count + 1
 
+				local Description, IconSource = Detail(Value)
+				local HasDesc = Description ~= nil and Description ~= ""
+				local ItemHeight = HasDesc and 46 or 32
+				local TextBase = IconSource and 38 or 10
+				local TextRight = 34
+				local TitleY = HasDesc and 7 or 0
+
 				local function Layer(ColorTag)
 					return New("Frame", {
 						AnchorPoint = Vector2.new(0.5, 0.5),
@@ -17616,7 +17920,7 @@ ElementsTable.Dropdown = (function()
 						},
 					}, {
 						New("UICorner", {
-							CornerRadius = UDim.new(0, 7),
+							CornerRadius = UDim.new(0, ItemRadius),
 						}),
 					})
 				end
@@ -17624,37 +17928,90 @@ ElementsTable.Dropdown = (function()
 				local HoverFill = Layer("Text")
 				local SelectFill = Layer("Accent")
 
-				local ButtonSelector = New("Frame", {
-					Size = UDim2.fromOffset(3, 0),
-					Position = UDim2.new(0, 3, 0.5, 0),
-					AnchorPoint = Vector2.new(0, 0.5),
-					BackgroundTransparency = 1,
-					ZIndex = 2,
-					ThemeTag = {
-						BackgroundColor3 = "Accent",
-					},
-				}, {
-					New("UICorner", {
-						CornerRadius = UDim.new(1, 0),
-					}),
-				})
+				local ItemIcon
+
+				if IconSource then
+					ItemIcon = New("ImageLabel", {
+						AnchorPoint = Vector2.new(0, 0.5),
+						Position = UDim2.new(0, 10, 0.5, 0),
+						Size = UDim2.fromOffset(18, 18),
+						BackgroundTransparency = 1,
+						ZIndex = 3,
+						ThemeTag = {
+							ImageColor3 = "SubText",
+						},
+					})
+
+					IconService.Apply(ItemIcon, IconSource)
+				end
 
 				local ButtonLabel = New("TextLabel", {
 					FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json"),
 					Text = Value,
-					TextSize = 13,
+					TextSize = IsMenu and 12 or 13,
 					TextXAlignment = Enum.TextXAlignment.Left,
+					TextTruncate = Enum.TextTruncate.AtEnd,
 					BackgroundTransparency = 1,
-					Size = UDim2.fromScale(1, 1),
-					Position = UDim2.fromOffset(10, 0),
+					Size = HasDesc and UDim2.new(1, -(TextBase + TextRight), 0, 16)
+						or UDim2.new(1, -(TextBase + TextRight), 1, 0),
+					Position = UDim2.fromOffset(TextBase, TitleY),
 					ZIndex = 3,
 					ThemeTag = {
 						TextColor3 = "Text",
 					},
 				})
 
+				local DescLabel
+
+				if HasDesc then
+					DescLabel = New("TextLabel", {
+						FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json"),
+						Text = Description,
+						TextSize = 11,
+						TextXAlignment = Enum.TextXAlignment.Left,
+						TextTruncate = Enum.TextTruncate.AtEnd,
+						BackgroundTransparency = 1,
+						Size = UDim2.new(1, -(TextBase + TextRight), 0, 14),
+						Position = UDim2.fromOffset(TextBase, 25),
+						ZIndex = 3,
+						ThemeTag = {
+							TextColor3 = "SubText",
+						},
+					})
+				end
+
+				local CheckScale = New("UIScale", { Scale = 0.4 })
+
+				local CheckMark = New("ImageLabel", {
+					AnchorPoint = Vector2.new(0.5, 0.5),
+					Position = UDim2.fromOffset(3, 7),
+					Size = UDim2.fromOffset(14, 14),
+					BackgroundTransparency = 1,
+					ImageTransparency = 1,
+					Rotation = -20,
+					ZIndex = 3,
+					ThemeTag = {
+						ImageColor3 = "Text",
+					},
+				}, {
+					CheckScale,
+				})
+
+				local CheckClip = New("Frame", {
+					AnchorPoint = Vector2.new(0, 0.5),
+					Position = UDim2.new(1, -24, 0.5, 0),
+					Size = UDim2.fromOffset(0, 14),
+					BackgroundTransparency = 1,
+					ClipsDescendants = true,
+					ZIndex = 3,
+				}, {
+					CheckMark,
+				})
+
+				IconService.Apply(CheckMark, "check")
+
 				local Button = New("TextButton", {
-					Size = UDim2.new(1, -5, 0, 32),
+					Size = UDim2.new(1, -ListInset, 0, ItemHeight),
 					BackgroundTransparency = 1,
 					ZIndex = 23,
 					Text = "",
@@ -17663,12 +18020,14 @@ ElementsTable.Dropdown = (function()
 				}, {
 					HoverFill,
 					SelectFill,
-					ButtonSelector,
+					ItemIcon,
 					ButtonLabel,
+					DescLabel,
+					CheckClip,
 				})
 
 				local Selected
-				local Hovering, Pressed = false, false
+				local Hovering = false
 
 				if Config.Multi then
 					Selected = Dropdown.Value[Value]
@@ -17676,16 +18035,19 @@ ElementsTable.Dropdown = (function()
 					Selected = Dropdown.Value == Value
 				end
 
-				local function Goals(Shift, Hidden)
-					local Inset = Pressed and UDim2.new(1, -4, 1, -3) or UDim2.fromScale(1, 1)
+				local function Goals(Shift, Hidden, Lift)
+					Lift = Lift or 0
+
+					local Inset = UDim2.fromScale(1, 1)
 					local Center = UDim2.new(0.5, Shift, 0.5, 0)
-					local Indent = (Selected and 15) or (Hovering and 13) or 10
+					local Indent = TextBase + ((not IsMenu and Hovering) and 3 or 0)
+					local Shown = Selected and not Hidden
 					local HoverShade = 1
 					local SelectShade = 1
 
 					if not Hidden then
 						if Hovering then
-							HoverShade = Pressed and 0.9 or 0.93
+							HoverShade = IsMenu and 0.94 or 0.93
 						end
 
 						if Selected then
@@ -17693,25 +18055,55 @@ ElementsTable.Dropdown = (function()
 						end
 					end
 
-					return {
+					local Result = {
 						{ HoverFill, { Position = Center, Size = Inset, BackgroundTransparency = HoverShade } },
 						{ SelectFill, { Position = Center, Size = Inset, BackgroundTransparency = SelectShade } },
 						{
-							ButtonSelector,
-							{
-								Position = UDim2.new(0, 3 + Shift, 0.5, 0),
-								Size = UDim2.fromOffset(3, (Selected and not Hidden) and (Pressed and 12 or 16) or 0),
-								BackgroundTransparency = (Selected and not Hidden) and 0 or 1,
-							},
-						},
-						{
 							ButtonLabel,
 							{
-								Position = UDim2.fromOffset(Indent + Shift, 0),
+								Position = UDim2.fromOffset(Indent + Shift, TitleY + Lift),
 								TextTransparency = Hidden and 1 or 0,
 							},
 						},
+						{
+							CheckClip,
+							{
+								Position = UDim2.new(1, -24 + Shift, 0.5, Lift),
+								Size = UDim2.fromOffset(Shown and 14 or 0, 14),
+							},
+						},
+						{
+							CheckMark,
+							{
+								Position = UDim2.fromOffset(Shown and 7 or 3, 7),
+								ImageTransparency = Shown and 0 or 1,
+								Rotation = Shown and 0 or -20,
+							},
+						},
+						{ CheckScale, { Scale = Shown and 1 or 0.4 } },
 					}
+
+					if ItemIcon then
+						table.insert(Result, {
+							ItemIcon,
+							{
+								Position = UDim2.new(0, 10 + Shift, 0.5, Lift),
+								ImageTransparency = Hidden and 1 or 0,
+							},
+						})
+					end
+
+					if DescLabel then
+						table.insert(Result, {
+							DescLabel,
+							{
+								Position = UDim2.fromOffset(Indent + Shift, 25 + Lift),
+								TextTransparency = Hidden and 1 or 0,
+							},
+						})
+					end
+
+					return Result
 				end
 
 				local function Paint(Time, Delay, Style, Direction, Shift, Hidden)
@@ -17723,41 +18115,43 @@ ElementsTable.Dropdown = (function()
 						false,
 						Delay or 0
 					)
+					local PopInfo = TweenInfo.new(
+						Time + 0.12,
+						Enum.EasingStyle.Back,
+						Enum.EasingDirection.Out,
+						0,
+						false,
+						Delay or 0
+					)
 
 					for _, Goal in ipairs(Goals(Shift or 0, Hidden)) do
-						TweenService:Create(Goal[1], Info, Goal[2]):Play()
+						local Pop = Goal[1] == CheckScale or Goal[1] == CheckMark
+
+						TweenService:Create(Goal[1], Pop and PopInfo or Info, Goal[2]):Play()
 					end
 				end
 
 				function Table:Enter(Delay)
-					Hovering, Pressed = false, false
+					Hovering = false
 
-					for _, Goal in ipairs(Goals(16, true)) do
+					for _, Goal in ipairs(Goals(IsMenu and 0 or 16, true, IsMenu and 8 or 0)) do
 						for Property, Target in pairs(Goal[2]) do
 							Goal[1][Property] = Target
 						end
 					end
 
-					Paint(0.38, Delay)
+					Paint(IsMenu and 0.5 or 0.38, Delay)
 				end
 
 				function Table:Exit()
-					Paint(0.14, 0, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 10, true)
+					Paint(0.14, 0, Enum.EasingStyle.Quad, Enum.EasingDirection.In, IsMenu and 0 or 10, true)
 				end
 
 				HoverGate.Bind(Button, function()
 					Hovering = true
 					Paint(0.28)
 				end, function()
-					Hovering, Pressed = false, false
-					Paint(0.28)
-				end)
-				Creator.AddSignal(Button.MouseButton1Down, function()
-					Pressed = true
-					Paint(0.12)
-				end)
-				Creator.AddSignal(Button.MouseButton1Up, function()
-					Pressed = false
+					Hovering = false
 					Paint(0.28)
 				end)
 
@@ -17814,6 +18208,8 @@ ElementsTable.Dropdown = (function()
 				Dropdown:Display()
 
 				Table.ButtonLabel = ButtonLabel
+				Table.DescLabel = DescLabel
+				Table.TextBase = TextBase
 				Buttons[Button] = Table
 			end
 
@@ -17824,12 +18220,23 @@ ElementsTable.Dropdown = (function()
 			ListSizeX = 0
 			for Button, Table in next, Buttons do
 				if Table.ButtonLabel then
-					if Table.ButtonLabel.TextBounds.X > ListSizeX then
-						ListSizeX = Table.ButtonLabel.TextBounds.X
+					local Need = Table.TextBase + Table.ButtonLabel.TextBounds.X
+
+					if Table.DescLabel then
+						Need = math.max(Need, Table.TextBase + Table.DescLabel.TextBounds.X)
+					end
+
+					if Need > ListSizeX then
+						ListSizeX = Need
 					end
 				end
 			end
-			ListSizeX = ListSizeX + 36
+
+			if IsMenu then
+				ListSizeX = ListSizeX + 34 + ListInset * 2
+			else
+				ListSizeX = ListSizeX - 10 + 36
+			end
 
 			RecalculateCanvasSize()
 			RecalculateListSize()
@@ -17837,7 +18244,7 @@ ElementsTable.Dropdown = (function()
 
 		function Dropdown:SetValues(NewValues)
 			if NewValues then
-				Dropdown.Values = NewValues
+				Dropdown.Values = Normalize(NewValues)
 			end
 
 			Dropdown:BuildDropdownList()
@@ -21088,20 +21495,17 @@ ElementsTable.Slider = (function()
 		local Config = Context.Config
 		local Width = Fit(Config, 14, 48, 90)
 
-		Reserve(Host, 140 + Width)
+		Reserve(Host, 130 + Width)
 
-		local Frame = Holder(Host, 140 + Width, 26)
+		local Frame = Holder(Host, 130 + Width, 24)
 
 		return WithBox(
-			Track(Area(Frame, UDim2.fromOffset(0, 0), UDim2.new(0, 130, 1, 0)), {
+			PillTrack(Area(Frame, UDim2.fromOffset(0, 0), UDim2.new(0, 120, 1, 0)), {
 				Thickness = 10,
 				Alpha = true,
 				Color = Config.Color,
 				ColorTag = Config.ColorTag,
 				Invert = Config.Invert,
-				Idle = UDim2.fromOffset(12, 22),
-				Hover = UDim2.fromOffset(12, 24),
-				Active = UDim2.fromOffset(14, 24),
 			}),
 			ValueText(Frame, UDim2.fromScale(1, 0.5), Width)
 		)
@@ -21354,10 +21758,9 @@ ElementsTable.Slider = (function()
 				Color = Config.Color,
 				ColorTag = Config.ColorTag,
 				Invert = Config.Invert,
-				Idle = UDim2.fromOffset(12, 22),
-				Hover = UDim2.fromOffset(12, 24),
-				Active = UDim2.fromOffset(14, 24),
-				Height = 26,
+				Idle = UDim2.fromOffset(22, 14),
+				Active = UDim2.fromOffset(28, 16),
+				Height = 24,
 			}
 		end,
 		Accent = function()
@@ -21425,7 +21828,7 @@ ElementsTable.Slider = (function()
 
 		local View = WithBox(Track(Area, Style), Box)
 
-		View.Bubble = Name == "Bubble"
+		View.Bubble = string.sub(Name, -6) == "Bubble"
 
 		return View
 	end
@@ -21587,6 +21990,24 @@ ElementsTable.Slider = (function()
 				Glide(Shadow, 0.18, { Size = Grow(Shape) })
 			end,
 		}
+	end
+
+	for _, Name in ipairs({ "Default", "Alpha", "Input", "Labeled", "Inline", "Stat", "Gradient", "Accent", "Compact" }) do
+		local Base = VariantTable[Name]
+
+		if Base then
+			VariantTable[Name .. "Bubble"] = function(Context)
+				local View = Base(Context)
+
+				View.Bubble = View.Anchor ~= nil
+
+				return View
+			end
+
+			if WideStyles[Name] then
+				WideStyles[Name .. "Bubble"] = WideStyles[Name]
+			end
+		end
 	end
 
 	function Element:New(Idx, Config)
@@ -23742,6 +24163,7 @@ local InterfaceManager = {} do
 		local Section = Tab:AddSection("Interface")
 
 		local InterfaceTheme = Section:AddDropdown("InterfaceTheme", {
+			Variant = "Field",
 			Title = "Theme",
 			Description = "Changes the interface theme.",
 			Icon = "palette",
@@ -23798,7 +24220,7 @@ local InterfaceManager = {} do
 			Title = "Window Transparency",
 			Description = "How see-through the window is.",
 			Icon = "app-window",
-			Variant = "Alpha",
+			Variant = "AlphaBubble",
 			Default = Settings.Transparency,
 			Min = 0,
 			Max = 100,
@@ -23821,7 +24243,7 @@ local InterfaceManager = {} do
 			Title = "Background Transparency",
 			Description = "How see-through the theme background is.",
 			Icon = "image",
-			Variant = "Alpha",
+			Variant = "AlphaBubble",
 			Default = Settings.BackgroundTransparency or ThemeBackgroundDefault(),
 			Min = 0,
 			Max = 100,
@@ -23872,7 +24294,7 @@ local InterfaceManager = {} do
 				Title = Spec.Title,
 				Description = Spec.Description,
 				Icon = Spec.Icon,
-				Variant = "Pill",
+				Variant = "Bubble",
 				Default = Settings[Spec.Key],
 				Min = Spec.Min,
 				Max = Spec.Max,
@@ -24297,6 +24719,7 @@ local SaveManager = {} do
 		})
 
 		local List = Section:AddDropdown("SaveManager_ConfigList", {
+			Variant = "Field",
 			Title = "Config list",
 			Description = "Pick a saved config to manage.",
 			Icon = "folder-open",
@@ -24803,6 +25226,7 @@ function FloatingButtonManager:BuildConfigSection(Tab)
 	})
 
 	local List = Section:AddDropdown("FB_ConfigList", {
+		Variant = "Field",
 		Title = "Layouts list",
 		Description = "Pick a saved layout to manage.",
 		Icon = "layout-grid",
