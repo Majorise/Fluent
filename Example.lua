@@ -145,8 +145,9 @@ do
 
     Tabs.Main:AddColorpicker("Colorpicker", {
         Title = "Colorpicker",
-        Description = "Popup with a disc picker",
-        Variant = "Disc",
+        Description = "Popup with a map picker and pill swatch",
+        Variant = "Map",
+        Swatch = "Pill",
         UsePopup = true,
         Default = Color3.fromRGB(96, 205, 255)
     })
@@ -160,6 +161,7 @@ do
     Tabs.Main:AddColorpicker("TransparencyColorpicker", {
         Title = "Colorpicker",
         Description = "Disc popup with transparency",
+        Icon = "palette",
         Variant = "Disc",
         UsePopup = true,
         Transparency = 0,
@@ -176,6 +178,7 @@ do
     Tabs.Main:AddColorpicker("DialogColorpicker", {
         Title = "Colorpicker",
         Description = "Dialog with a disc picker and custom presets",
+        Icon = "pipette",
         Variant = "Disc",
         UsePopup = false,
         Default = Color3.fromRGB(255, 95, 109),
@@ -271,10 +274,10 @@ do
         Description = "Field dropdown with icon and description per value",
         Variant = "Field",
         Values = {
-            { Value = "Performance", Icon = "zap",    Description = "Highest FPS, lowest visual quality" },
-            { Value = "Balanced",    Icon = "scale",  Description = "Good mix of speed and visuals" },
-            { Value = "Quality",     Icon = "sparkles", Description = "Best visuals, heavier on the device" },
-            { Value = "Battery",     Icon = "battery", Description = "Reduced load to save power" },
+            { Value = "Performance", Icon = "zap", Description = "Highest FPS, lowest visual quality" },
+            { Value = "Balanced", Icon = "scale", Description = "Good mix of speed and visuals" },
+            { Value = "Quality", Icon = "sparkles", Description = "Best visuals, heavier on the device" },
+            { Value = "Battery", Icon = "battery", Description = "Reduced load to save power" },
         },
         Multi = false,
         Default = "Balanced"
