@@ -22496,6 +22496,190 @@ ElementsTable.Toggle = (function()
 		return CreatePill(Host.Frame)
 	end
 
+	local function Mount(Host, Width, Height)
+		return New("Frame", {
+			AnchorPoint = Vector2.new(1, 0.5),
+			Position = UDim2.new(1, -10, 0.5, 0),
+			Size = UDim2.fromOffset(Width, Height),
+			BackgroundTransparency = 0.88,
+			Parent = Host.Frame,
+			ThemeTag = {
+				BackgroundColor3 = "Text",
+			},
+		}, {
+			Corner(),
+		})
+	end
+
+	VariantTable.Dual = function(Context)
+		local Host = Context.Element
+		local Pressed, On = false, false
+		local Width, Height = 48, 26
+		local RestWidth, PressWidth, KnobHeight, Edge = 26, 31, 20, 3
+		local LeftCenter = (Width - RestWidth) / 2
+		local RightCenter = (Width + RestWidth) / 2
+
+		Reserve(Host, Width + 6)
+
+		local Rim = New("UIStroke", {
+			ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+			Transparency = 0.9,
+			ThemeTag = {
+				Color = "Text",
+			},
+		})
+		local Knob = New("Frame", {
+			AnchorPoint = Vector2.new(0, 0.5),
+			Position = UDim2.new(0, Edge, 0.5, 0),
+			Size = UDim2.fromOffset(RestWidth, KnobHeight),
+			ZIndex = 2,
+			ThemeTag = {
+				BackgroundColor3 = "Text",
+			},
+		}, {
+			Corner(),
+			New("UIStroke", {
+				Color = Color3.new(0, 0, 0),
+				Transparency = 0.88,
+				ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+			}),
+		})
+		local MarkStroke = New("UIStroke", {
+			ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+			Thickness = 1.5,
+			Transparency = 0.3,
+			ThemeTag = {
+				Color = "SubText",
+			},
+		})
+		local Mark = New("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(0, RightCenter, 0.5, 0),
+			Size = UDim2.fromOffset(9, 9),
+			BackgroundTransparency = 1,
+			ThemeTag = {
+				BackgroundColor3 = "OnAccent",
+			},
+		}, {
+			Corner(),
+			MarkStroke,
+		})
+		local Track = Mount(Host, Width, Height)
+
+		Rim.Parent = Track
+		Mark.Parent = Track
+		Knob.Parent = Track
+
+		local function Visual()
+			local Current = Pressed and PressWidth or RestWidth
+			local X = On and (Width - Edge - Current) or Edge
+
+			Creator.OverrideTag(Track, { BackgroundColor3 = On and "Accent" or "Text" })
+			Creator.OverrideTag(Knob, { BackgroundColor3 = On and "OnAccent" or "Text" })
+			Creator.OverrideTag(MarkStroke, { Color = On and "OnAccent" or "SubText" })
+			Glide(Track, 0.25, { BackgroundTransparency = On and 0 or 0.88 })
+			Glide(Rim, 0.25, { Transparency = On and 1 or 0.9 })
+			Glide(Knob, 0.34, {
+				Position = UDim2.new(0, X, 0.5, 0),
+				Size = UDim2.fromOffset(Current, KnobHeight),
+			}, Enum.EasingStyle.Back)
+			Glide(Mark, 0.34, {
+				Position = UDim2.new(0, On and LeftCenter or RightCenter, 0.5, 0),
+				Size = On and UDim2.fromOffset(3, 11) or UDim2.fromOffset(9, 9),
+				BackgroundTransparency = On and 0.15 or 1,
+			}, Enum.EasingStyle.Back)
+			Glide(MarkStroke, 0.2, { Transparency = On and 1 or 0.3 })
+		end
+
+		local function Release()
+			if Pressed then
+				Pressed = false
+				Visual()
+			end
+		end
+
+		Creator.AddSignal(Host.Frame.MouseButton1Down, function()
+			Pressed = true
+			Visual()
+		end)
+		Creator.AddSignal(Host.Frame.MouseLeave, Release)
+		Creator.AddSignal(Host.Frame.MouseButton1Up, Release)
+
+		return {
+			Frame = Track,
+			Render = function(Value)
+				On = Value
+				Visual()
+			end,
+		}
+	end
+
+	VariantTable.Glow = function(Context)
+		local Host = Context.Element
+		local Width, Height, KnobSize, Edge = 44, 24, 16, 4
+
+		Reserve(Host, Width + 10)
+
+		local Halo = New("UIStroke", {
+			ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+			Thickness = 0,
+			Transparency = 0.6,
+			ThemeTag = {
+				Color = "Accent",
+			},
+		})
+		local Rim = New("UIStroke", {
+			ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+			Transparency = 0.7,
+			ThemeTag = {
+				Color = "ToggleSlider",
+			},
+		})
+		local Core = New("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
+			Size = UDim2.fromOffset(0, 0),
+			BackgroundTransparency = 0.1,
+			ThemeTag = {
+				BackgroundColor3 = "Accent",
+			},
+		}, {
+			Corner(),
+		})
+		local Knob = New("Frame", {
+			AnchorPoint = Vector2.new(0, 0.5),
+			Position = UDim2.new(0, Edge, 0.5, 0),
+			Size = UDim2.fromOffset(KnobSize, KnobSize),
+			ZIndex = 2,
+			ThemeTag = {
+				BackgroundColor3 = "ToggleSlider",
+			},
+		}, {
+			Corner(),
+			Core,
+		})
+		local Track = Mount(Host, Width, Height)
+
+		Track.BackgroundTransparency = 0.94
+		Halo.Parent = Track
+		Rim.Parent = Track
+		Knob.Parent = Track
+
+		return {
+			Frame = Track,
+			Render = function(Value)
+				Creator.OverrideTag(Track, { BackgroundColor3 = Value and "Accent" or "Text" })
+				Creator.OverrideTag(Knob, { BackgroundColor3 = Value and "OnAccent" or "ToggleSlider" })
+				Creator.OverrideTag(Rim, { Color = Value and "Accent" or "ToggleSlider" })
+				Glide(Track, 0.28, { BackgroundTransparency = Value and 0.55 or 0.94 })
+				Glide(Rim, 0.28, { Transparency = Value and 0 or 0.7 })
+				Glide(Halo, 0.4, { Thickness = Value and 4 or 0, Transparency = Value and 0.75 or 1 })
+				Glide(Knob, 0.34, { Position = UDim2.new(0, Value and (Width - Edge - KnobSize) or Edge, 0.5, 0) }, Enum.EasingStyle.Back)
+				Glide(Core, 0.3, { Size = Value and UDim2.fromOffset(6, 6) or UDim2.fromOffset(0, 0) }, Enum.EasingStyle.Back)
+			end,
+		}
+	end
+
 	VariantTable.Default = VariantTable.Switch
 
 	function Element:New(Idx, Config)
