@@ -41,6 +41,72 @@ do
         Variant = "Info"
     })
 
+    Tabs.Main:AddButton({
+        Title = "Button",
+        Description = "Opens a dialog",
+        Icon = "message-square",
+        Callback = function()
+            Window:Dialog({
+                Title = "Dialog",
+                Content = "Do you want to continue? This is a <b>dialog</b> opened from a button.",
+                Icon = "circle-help",
+                Dismissible = true,
+                Buttons = {
+                    {
+                        Title = "Cancel",
+                        Style = "Ghost",
+                        Align = "left",
+                        Callback = function()
+                            print("Dialog cancelled")
+                        end
+                    },
+                    {
+                        Title = "Confirm",
+                        Style = "Primary",
+                        Callback = function()
+                            print("Dialog confirmed")
+                        end
+                    }
+                }
+            })
+        end
+    })
+
+    local PopupButton
+    PopupButton = Tabs.Main:AddButton({
+        Title = "Button Tonal",
+        Description = "Opens a popup",
+        Variant = "Tonal",
+        ButtonText = "Open popup",
+        ButtonIcon = "external-link",
+        Callback = function()
+            Window:Popup({
+                Title = "Popup",
+                Content = "This popup is anchored to the tonal button.",
+                Target = PopupButton and PopupButton.Button and PopupButton.Button.Frame or nil,
+                Buttons = {
+                    {
+                        Title = "Got it",
+                        Callback = function()
+                            print("Popup acknowledged")
+                        end
+                    }
+                }
+            })
+        end
+    })
+
+    Tabs.Main:AddToggle("DualToggle", {
+        Title = "Toggle",
+        Description = "Toggle with the Dual variant",
+        Variant = "Dual",
+        Default = false
+    })
+
+    Options.DualToggle:OnChanged(function(Value)
+        print("DualToggle changed:", Value)
+    end)
+
     Tabs.Main:AddInput("Input", {
         Title = "Input",
         Description = "Input with the Field variant",
@@ -107,6 +173,24 @@ do
         )
     end)
 
+    Tabs.Main:AddColorpicker("DialogColorpicker", {
+        Title = "Colorpicker",
+        Description = "Dialog with a disc picker and custom presets",
+        Variant = "Disc",
+        UsePopup = false,
+        Default = Color3.fromRGB(255, 95, 109),
+        Preset = {
+            "#ff5f6d", "#ffc371", "#4ade80", "#00c6ff",
+            "#0072ff", "#a855f7", "#f472b6", "#fbbf24",
+            Color3.fromRGB(20, 184, 166),
+            Color3.fromRGB(255, 255, 255),
+        }
+    })
+
+    Options.DialogColorpicker:OnChanged(function(Value)
+        print("DialogColorpicker changed:", Value)
+    end)
+
     Tabs.Main:AddDropdown("SimpleDropdown", {
         Title = "Dropdown",
         Description = "Simple dropdown",
@@ -123,7 +207,8 @@ do
 
     Tabs.Main:AddDropdown("SearchDropdown", {
         Title = "Dropdown",
-        Description = "Dropdown with search",
+        Description = "Dropdown with search (Menu variant)",
+        Variant = "Menu",
         Values = Values,
         Search = true,
         Multi = false,
@@ -162,7 +247,8 @@ do
 
     Tabs.Main:AddDropdown("SearchMultiDropdown", {
         Title = "Dropdown",
-        Description = "Multi-select dropdown with search",
+        Description = "Multi-select dropdown with search (Field variant)",
+        Variant = "Field",
         Values = Values,
         Search = true,
         Multi = true,
@@ -179,6 +265,40 @@ do
         end
 
         print("SearchMultiDropdown changed:", table.concat(Selected, ", "))
+    end)
+    Tabs.Main:AddDropdown("DetailDropdown", {
+        Title = "Dropdown",
+        Description = "Field dropdown with icon and description per value",
+        Variant = "Field",
+        Values = {
+            { Value = "Performance", Icon = "zap",    Description = "Highest FPS, lowest visual quality" },
+            { Value = "Balanced",    Icon = "scale",  Description = "Good mix of speed and visuals" },
+            { Value = "Quality",     Icon = "sparkles", Description = "Best visuals, heavier on the device" },
+            { Value = "Battery",     Icon = "battery", Description = "Reduced load to save power" },
+        },
+        Multi = false,
+        Default = "Balanced"
+    })
+
+    Options.DetailDropdown:OnChanged(function(Value)
+        print("DetailDropdown changed:", Value)
+    end)
+
+    Tabs.Main:AddKeybind("Keybind", {
+        Title = "Keybind",
+        Description = "Press to rebind, supports Toggle / Hold / Always",
+        Mode = "Toggle",
+        Default = "E",
+        Callback = function(Value)
+            print("Keybind activated:", Value)
+        end,
+        ChangedCallback = function(New)
+            print("Keybind rebound:", New)
+        end
+    })
+
+    Options.Keybind:OnChanged(function()
+        print("Keybind changed:", Options.Keybind.Value)
     end)
 end
 
